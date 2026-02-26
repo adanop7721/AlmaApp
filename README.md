@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Alma Immigration — Case Assessment Platform
+
+A Next.js application for managing immigration case leads. Public applicants submit an assessment form; internal staff review and manage submissions via a protected dashboard.
+
+---
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev       # http://localhost:3000
+npm test          # run unit tests
+npm run build     # production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+**Demo credentials:** `admin` / `alma2024`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+## Architecture
 
-## Learn More
+### Pages & Routes
 
-To learn more about Next.js, take a look at the following resources:
+| Route | Access | Description |
+|---|---|---|
+| `/` | Public | Landing page |
+| `/lead` | Public | Lead submission form |
+| `/login` | Public | Internal staff login |
+| `/internal` | Protected | Leads dashboard |
+| `/internal/settings` | Protected | Settings (placeholder) |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### API Routes (mock)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+| Endpoint | Method | Description |
+|---|---|---|
+| `/api/auth/login` | POST | Validates credentials, sets `auth_token` cookie |
+| `/api/auth/logout` | POST | Clears `auth_token` cookie |
+| `/api/leads` | GET / POST | List or create leads |
+| `/api/leads/[id]` | PATCH | Update lead status |
 
-## Deploy on Vercel
+### Key Technical Decisions
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**jsonforms** — Used for the public lead form. Schema-driven rendering keeps form structure declarative. Custom renderers (`TextRenderer`, `SelectRenderer`, `CheckboxGroupRenderer`, `TextareaRenderer`) override vanilla renderers to match the design system without fighting default styles.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+**Redux Toolkit** — Manages leads state client-side. On hydration, leads are loaded from `localStorage` so data persists across page refreshes without a real database. The `leadsSlice` exposes `addLead`, `setReachedOut`, and `hydrate` actions.
+
+**Mock auth with HTTP-only cookie** — `next/middleware` checks the `auth_token` cookie on every request to `/internal/*` and redirects unauthenticated users to `/login`. The cookie is set server-side so it is not accessible from JavaScript.
+
+**Centralized API layer (`src/lib/api.ts`)** — All `fetch` calls live in one file. Components dispatch actions or call these helpers; they never call `fetch` directly. This makes it straightforward to swap the mock backend for a real one.
+
+**styled-components + Tailwind hybrid** — Tailwind handles layout and structural classes. styled-components handles component-scoped dynamic styles (e.g. error states, prop-driven colors). All brand colors are CSS variables defined in `globals.css`.
+
+**In-memory mock DB (`src/lib/mockDb.ts`)** — A simple array shared across API route handlers in the same server process. Resets on server restart; the client's Redux + localStorage is the source of truth for the UI.
+
+### Trade-offs
+
+- **No real persistence** — `localStorage` is used as a stand-in. A production version would replace `mockDb.ts` and `src/lib/api.ts` with real API calls to a database-backed backend.
+- **Mock auth is not secure** — The cookie value is the literal string `"true"`. A real implementation would use signed JWTs or sessions.
+- **jsonforms vanilla CSS** — The vanilla renderer stylesheet is not imported; all styling comes from custom renderers. This avoids style conflicts but means any new field types need a matching custom renderer.
+
+### Extending to Production
+
+1. Replace `src/lib/mockDb.ts` with database queries (e.g. Prisma + PostgreSQL).
+2. Replace cookie-based mock auth with NextAuth.js or a JWT strategy.
+3. Update `src/lib/api.ts` to point at the real backend endpoints.
+4. Add file upload handling (currently only stores filename/size).
