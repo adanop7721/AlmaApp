@@ -82,5 +82,5 @@ function SelectRenderer({
   );
 }
 
-export const selectRendererTester = rankWith(3, isEnumControl);
+export const selectRendererTester = rankWith(4, isEnumControl);
 export default withJsonFormsControlProps(SelectRenderer);

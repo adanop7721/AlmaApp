@@ -4,17 +4,32 @@ import { useState } from "react";
 import { JsonForms } from "@jsonforms/react";
 import { vanillaRenderers, vanillaCells } from "@jsonforms/vanilla-renderers";
 import styled from "styled-components";
-import { leadSchema, leadUiSchema } from "./schema";
+import {
+  leadSchema,
+  personalInfoUiSchema,
+  visaUiSchema,
+  messageUiSchema,
+} from "./schema";
 import TextRenderer, { textRendererTester } from "./renderers/TextRenderer";
 import SelectRenderer, {
   selectRendererTester,
 } from "./renderers/SelectRenderer";
+import CheckboxGroupRenderer, {
+  checkboxGroupTester,
+} from "./renderers/CheckboxGroupRenderer";
+import TextareaRenderer, {
+  textareaRendererTester,
+} from "./renderers/TextareaRenderer";
 
 const customRenderers = [
   ...vanillaRenderers,
   { tester: textRendererTester, renderer: TextRenderer },
   { tester: selectRendererTester, renderer: SelectRenderer },
+  { tester: checkboxGroupTester, renderer: CheckboxGroupRenderer },
+  { tester: textareaRendererTester, renderer: TextareaRenderer },
 ];
+
+// styled components
 
 const Wrapper = styled.div`
   min-height: 100vh;
@@ -27,26 +42,44 @@ const Wrapper = styled.div`
 const Hero = styled.div`
   width: 100%;
   background-color: #c8d98a;
-  padding: 32px 24px 48px;
+  padding: 40px 24px 56px;
   position: relative;
   overflow: hidden;
+`;
+
+const HeroCircle = styled.div<{
+  size: number;
+  top: number;
+  left: number;
+  opacity?: number;
+}>`
+  position: absolute;
+  width: ${(p) => p.size}px;
+  height: ${(p) => p.size}px;
+  border-radius: 50%;
+  background-color: rgba(180, 200, 100, 0.55);
+  top: ${(p) => p.top}px;
+  left: ${(p) => p.left}px;
+  opacity: ${(p) => p.opacity ?? 1};
 `;
 
 const HeroInner = styled.div`
   max-width: 480px;
   margin: 0 auto;
+  position: relative;
+  z-index: 1;
 `;
 
 const AlmaLogo = styled.div`
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 700;
   color: #1a1a1a;
-  margin-bottom: 24px;
+  margin-bottom: 28px;
   letter-spacing: -0.5px;
 `;
 
 const HeroTitle = styled.h1`
-  font-size: 32px;
+  font-size: 34px;
   font-weight: 800;
   color: #1a1a1a;
   line-height: 1.2;
@@ -58,37 +91,106 @@ const FormSection = styled.div`
   padding: 40px 24px 60px;
 `;
 
+const SectionBlock = styled.div`
+  margin-bottom: 36px;
+`;
+
 const SectionHeader = styled.div`
   text-align: center;
-  margin-bottom: 32px;
+  margin-bottom: 24px;
 `;
 
 const SectionIcon = styled.div`
-  font-size: 36px;
-  margin-bottom: 12px;
+  font-size: 34px;
+  margin-bottom: 10px;
 `;
 
 const SectionTitle = styled.h2`
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 700;
   color: #1a1a1a;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 `;
 
 const SectionSubtitle = styled.p`
-  font-size: 14px;
-  color: #555;
+  font-size: 13px;
+  color: #666;
   line-height: 1.6;
   max-width: 360px;
   margin: 0 auto;
 `;
 
+const FileUploadArea = styled.label`
+  display: block;
+  border: 1px dashed #ccc;
+  border-radius: 6px;
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: #888;
+  transition: border-color 0.15s;
+
+  &:hover {
+    border-color: #999;
+    color: #555;
+  }
+
+  input {
+    display: none;
+  }
+`;
+
+const FileName = styled.p`
+  font-size: 12px;
+  color: #555;
+  text-align: center;
+  margin-top: 4px;
+`;
+
+const SubmitBtn = styled.button`
+  width: 100%;
+  padding: 16px;
+  background: #1a1a1a;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 24px;
+
+  &:hover {
+    background: #333;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+`;
+
+interface FormData {
+  firstName?: string;
+  lastName?: string;
+  email?: string;
+  country?: string;
+  linkedin?: string;
+  visas?: string[];
+  message?: string;
+}
+
 export default function LeadForm() {
-  const [data, setData] = useState({});
+  const [data, setData] = useState<FormData>({});
+  const [resume, setResume] = useState<File | null>(null);
 
   return (
     <Wrapper>
       <Hero>
+        <HeroCircle size={220} top={-60} left={-80} />
+        <HeroCircle size={160} top={30} left={-30} opacity={0.7} />
+        <HeroCircle size={100} top={80} left={60} opacity={0.5} />
         <HeroInner>
           <AlmaLogo>almã</AlmaLogo>
           <HeroTitle>
@@ -100,24 +202,72 @@ export default function LeadForm() {
       </Hero>
 
       <FormSection>
-        <SectionHeader>
-          <SectionIcon>📋</SectionIcon>
-          <SectionTitle>Want to understand your visa options?</SectionTitle>
-          <SectionSubtitle>
-            Submit the form below and our team of experienced attorneys will
-            review your information and send a preliminary assessment of your
-            case based on your goals.
-          </SectionSubtitle>
-        </SectionHeader>
+        <SectionBlock>
+          <SectionHeader>
+            <SectionIcon>📋</SectionIcon>
+            <SectionTitle>Want to understand your visa options?</SectionTitle>
+            <SectionSubtitle>
+              Submit the form below and our team of experienced attorneys will
+              review your information and send a preliminary assessment of your
+              case based on your goals.
+            </SectionSubtitle>
+          </SectionHeader>
 
-        <JsonForms
-          schema={leadSchema}
-          uischema={leadUiSchema}
-          data={data}
-          renderers={customRenderers}
-          cells={vanillaCells}
-          onChange={({ data }) => setData(data)}
-        />
+          <JsonForms
+            schema={leadSchema}
+            uischema={personalInfoUiSchema}
+            data={data}
+            renderers={customRenderers}
+            cells={vanillaCells}
+            onChange={({ data }) => setData(data)}
+          />
+        </SectionBlock>
+
+        <SectionBlock>
+          <SectionHeader>
+            <SectionIcon>🎲</SectionIcon>
+            <SectionTitle>Visa categories of interest?</SectionTitle>
+          </SectionHeader>
+
+          <JsonForms
+            schema={leadSchema}
+            uischema={visaUiSchema}
+            data={data}
+            renderers={customRenderers}
+            cells={vanillaCells}
+            onChange={({ data }) => setData(data)}
+          />
+        </SectionBlock>
+
+        <SectionBlock>
+          <SectionHeader>
+            <SectionIcon>💜</SectionIcon>
+            <SectionTitle>How can we help you?</SectionTitle>
+          </SectionHeader>
+
+          <JsonForms
+            schema={leadSchema}
+            uischema={messageUiSchema}
+            data={data}
+            renderers={customRenderers}
+            cells={vanillaCells}
+            onChange={({ data }) => setData(data)}
+          />
+        </SectionBlock>
+
+        <SectionBlock>
+          <FileUploadArea>
+            <input
+              type="file"
+              accept=".pdf,.doc,.docx"
+              onChange={(e) => setResume(e.target.files?.[0] ?? null)}
+            />
+            {resume ? resume.name : "Upload Resume / CV (PDF, DOC)"}
+          </FileUploadArea>
+          {resume && <FileName>{(resume.size / 1024).toFixed(0)} KB</FileName>}
+        </SectionBlock>
+
+        <SubmitBtn type="button">Submit</SubmitBtn>
       </FormSection>
     </Wrapper>
   );
