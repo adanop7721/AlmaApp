@@ -5,8 +5,29 @@
 :root {
   --alma-lime: #c8d98a;
   --alma-lime-light: #e8f0c8;
+  --alma-circle-bg: rgba(180, 200, 100, 0.55);
+
   --alma-black: #1a1a1a;
+  --alma-hover-dark: #333;
+  --alma-white: #fff;
+  --alma-bg-subtle: #f9f9f6;
+  --alma-bg-hover: #fafafa;
+
+  --alma-text-mid: #444;
+  --alma-text-muted: #555;
+  --alma-text-sub: #666;
+  --alma-text-faint: #888;
+  --alma-text-dim: #999;
+  --alma-text-icon: #aaa;
+  --alma-text-placeholder: #bbb;
+
   --alma-border: #e5e5e5;
+  --alma-border-input: #d1d1d1;
+  --alma-border-dashed: #ccc;
+  --alma-border-faint: #eee;
+  --alma-row-divider: #f2f2f2;
+
+  --alma-error: #ef4444;
 }
 
 * {
@@ -14,7 +35,7 @@
 }
 
 body {
-  color: #1a1a1a;
-  background-color: #fff;
+  color: var(--alma-black);
+  background-color: var(--alma-white);
   -webkit-font-smoothing: antialiased;
 }

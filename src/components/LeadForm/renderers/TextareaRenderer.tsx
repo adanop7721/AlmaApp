@@ -16,11 +16,11 @@ const Field = styled.div`
 
 const Textarea = styled.textarea`
   width: 100%;
-  border: 1px solid #d1d1d1;
+  border: 1px solid var(--alma-border-input);
   border-radius: 4px;
   outline: none;
   font-size: 13px;
-  color: #1a1a1a;
+  color: var(--alma-black);
   padding: 12px;
   background: transparent;
   resize: vertical;
@@ -29,11 +29,11 @@ const Textarea = styled.textarea`
   font-family: inherit;
 
   &::placeholder {
-    color: #aaa;
+    color: var(--alma-text-icon);
   }
 
   &:focus {
-    border-color: #1a1a1a;
+    border-color: var(--alma-black);
   }
 `;
 

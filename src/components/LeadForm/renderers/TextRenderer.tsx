@@ -11,25 +11,26 @@ const Field = styled.div`
 const Input = styled.input<{ $hasError?: boolean }>`
   width: 100%;
   border: none;
-  border-bottom: 1px solid ${(p) => (p.$hasError ? "#ef4444" : "#d1d1d1")};
+  border-bottom: 1px solid
+    ${(p) => (p.$hasError ? "var(--alma-error)" : "var(--alma-border-input)")};
   outline: none;
   font-size: 14px;
-  color: #1a1a1a;
+  color: var(--alma-black);
   padding: 8px 0;
   background: transparent;
 
   &::placeholder {
-    color: #aaa;
+    color: var(--alma-text-icon);
   }
 
   &:focus {
-    border-bottom-color: #1a1a1a;
+    border-bottom-color: var(--alma-black);
   }
 `;
 
 const ErrorMsg = styled.p`
   font-size: 12px;
-  color: #ef4444;
+  color: var(--alma-error);
   margin-top: 4px;
 `;
 

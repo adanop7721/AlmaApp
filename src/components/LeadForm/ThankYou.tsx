@@ -8,7 +8,7 @@ const Wrapper = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #fff;
+  background: var(--alma-white);
   padding: 24px;
 `;
 
@@ -25,13 +25,13 @@ const Icon = styled.div`
 const Title = styled.h1`
   font-size: 24px;
   font-weight: 700;
-  color: #1a1a1a;
+  color: var(--alma-black);
   margin-bottom: 12px;
 `;
 
 const Body = styled.p`
   font-size: 14px;
-  color: #555;
+  color: var(--alma-text-muted);
   line-height: 1.7;
   margin-bottom: 32px;
 `;
@@ -39,15 +39,15 @@ const Body = styled.p`
 const BackBtn = styled(Link)`
   display: inline-block;
   padding: 14px 32px;
-  background: #1a1a1a;
-  color: #fff;
+  background: var(--alma-black);
+  color: var(--alma-white);
   font-size: 14px;
   font-weight: 600;
   border-radius: 6px;
   text-decoration: none;
 
   &:hover {
-    background: #333;
+    background: var(--alma-hover-dark);
   }
 `;
 
