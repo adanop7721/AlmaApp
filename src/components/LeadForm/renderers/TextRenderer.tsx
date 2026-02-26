@@ -46,7 +46,7 @@ function TextRenderer({
 }: ControlProps) {
   if (!visible) return null;
 
-  const showError = !!errors && data !== undefined;
+  const showError = !!errors;
   const inputType = schema.format === "email" ? "email" : "text";
 
   return (

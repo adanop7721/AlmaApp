@@ -56,7 +56,7 @@ function SelectRenderer({
   if (!visible) return null;
 
   const options = (schema.enum as string[]) ?? [];
-  const showError = !!errors && data !== undefined;
+  const showError = !!errors;
 
   return (
     <Field>

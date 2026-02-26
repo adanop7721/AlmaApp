@@ -3,7 +3,9 @@
 import { useState } from "react";
 import { JsonForms } from "@jsonforms/react";
 import { vanillaRenderers, vanillaCells } from "@jsonforms/vanilla-renderers";
+import { ValidationMode } from "@jsonforms/core";
 import styled from "styled-components";
+import ThankYou from "./ThankYou";
 import {
   leadSchema,
   personalInfoUiSchema,
@@ -184,6 +186,28 @@ interface FormData {
 export default function LeadForm() {
   const [data, setData] = useState<FormData>({});
   const [resume, setResume] = useState<File | null>(null);
+  const [errors, setErrors] = useState<unknown[]>([]);
+  const [submitted, setSubmitted] = useState(false);
+  const [done, setDone] = useState(false);
+
+  const validationMode: ValidationMode = submitted
+    ? "ValidateAndShow"
+    : "ValidateAndHide";
+
+  const isFormValid = () => {
+    const required = ["firstName", "lastName", "email", "country"] as const;
+    const allFilled = required.every((f) => !!data[f]);
+    return allFilled && errors.length === 0;
+  };
+
+  const handleSubmit = () => {
+    setSubmitted(true);
+    if (isFormValid()) {
+      setDone(true);
+    }
+  };
+
+  if (done) return <ThankYou />;
 
   return (
     <Wrapper>
@@ -219,7 +243,11 @@ export default function LeadForm() {
             data={data}
             renderers={customRenderers}
             cells={vanillaCells}
-            onChange={({ data }) => setData(data)}
+            validationMode={validationMode}
+            onChange={({ data, errors: e }) => {
+              setData(data);
+              setErrors(e ?? []);
+            }}
           />
         </SectionBlock>
 
@@ -235,6 +263,7 @@ export default function LeadForm() {
             data={data}
             renderers={customRenderers}
             cells={vanillaCells}
+            validationMode={validationMode}
             onChange={({ data }) => setData(data)}
           />
         </SectionBlock>
@@ -251,6 +280,7 @@ export default function LeadForm() {
             data={data}
             renderers={customRenderers}
             cells={vanillaCells}
+            validationMode={validationMode}
             onChange={({ data }) => setData(data)}
           />
         </SectionBlock>
@@ -267,7 +297,9 @@ export default function LeadForm() {
           {resume && <FileName>{(resume.size / 1024).toFixed(0)} KB</FileName>}
         </SectionBlock>
 
-        <SubmitBtn type="button">Submit</SubmitBtn>
+        <SubmitBtn type="button" onClick={handleSubmit}>
+          Submit
+        </SubmitBtn>
       </FormSection>
     </Wrapper>
   );
