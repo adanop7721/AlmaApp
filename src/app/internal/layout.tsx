@@ -6,7 +6,7 @@ export default function InternalLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-screen bg-[#f9f9f6]">
+    <div className="flex min-h-screen internal-layout-bg">
       <Sidebar />
       <main className="flex-1 px-8 py-10">{children}</main>
     </div>

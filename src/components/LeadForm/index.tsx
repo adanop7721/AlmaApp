@@ -4,6 +4,7 @@ import { useState } from "react";
 import { JsonForms } from "@jsonforms/react";
 import { vanillaRenderers, vanillaCells } from "@jsonforms/vanilla-renderers";
 import { ValidationMode } from "@jsonforms/core";
+import Link from "next/link";
 import styled from "styled-components";
 import ThankYou from "./ThankYou";
 import { useAppDispatch } from "@/store/hooks";
@@ -81,6 +82,21 @@ const AlmaLogo = styled.div`
   letter-spacing: -0.5px;
 `;
 
+const BackLink = styled(Link)`
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--alma-black);
+  text-decoration: none;
+  opacity: 0.6;
+  margin-bottom: 20px;
+
+  &:hover {
+    opacity: 1;
+  }
+`;
+
 const HeroTitle = styled.h1`
   font-size: 34px;
   font-weight: 800;
@@ -117,9 +133,10 @@ const SectionTitle = styled.h2`
 
 const SectionSubtitle = styled.p`
   font-size: 13px;
-  color: var(--alma-text-sub);
+  font-weight: 600;
+  color: var(--alma-black);
   line-height: 1.6;
-  max-width: 360px;
+  max-width: 420px;
   margin: 0 auto;
 `;
 
@@ -233,6 +250,7 @@ export default function LeadForm() {
         <HeroCircle size={160} top={30} left={-30} opacity={0.7} />
         <HeroCircle size={100} top={80} left={60} opacity={0.5} />
         <HeroInner>
+          <BackLink href="/">← Back</BackLink>
           <AlmaLogo>almã</AlmaLogo>
           <HeroTitle>
             Get An Assessment

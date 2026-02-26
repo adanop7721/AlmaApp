@@ -10,11 +10,7 @@ import { logoutRequest } from "@/lib/api";
 const Nav = styled.aside`
   width: 200px;
   min-height: 100vh;
-  background: linear-gradient(
-    180deg,
-    var(--alma-lime) 0%,
-    var(--alma-white) 30%
-  );
+  background: transparent;
   border-right: 1px solid var(--alma-border);
   display: flex;
   flex-direction: column;
@@ -69,8 +65,8 @@ const Avatar = styled.div`
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: var(--alma-black);
-  color: var(--alma-white);
+  background: var(--alma-border);
+  color: var(--alma-black);
   font-size: 13px;
   font-weight: 700;
   display: flex;

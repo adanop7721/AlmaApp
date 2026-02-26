@@ -39,3 +39,7 @@ body {
   background-color: var(--alma-white);
   -webkit-font-smoothing: antialiased;
 }
+
+.internal-layout-bg {
+  background: linear-gradient(160deg, var(--alma-lime) 0%, var(--alma-white) 10%);
+}

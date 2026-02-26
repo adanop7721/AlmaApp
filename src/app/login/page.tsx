@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import styled from "styled-components";
 import { loginRequest } from "@/lib/api";
@@ -60,6 +61,18 @@ const ErrorMsg = styled.p`
   margin-bottom: 12px;
 `;
 
+const BackLink = styled(Link)`
+  display: inline-block;
+  font-size: 13px;
+  color: var(--alma-text-muted);
+  text-decoration: none;
+  margin-bottom: 20px;
+
+  &:hover {
+    color: var(--alma-black);
+  }
+`;
+
 const SubmitBtn = styled.button`
   width: 100%;
   padding: 12px;
@@ -105,6 +118,7 @@ export default function LoginPage() {
   return (
     <Page>
       <Card>
+        <BackLink href="/">← Back</BackLink>
         <Logo>almã</Logo>
         <form onSubmit={handleLogin}>
           <Label>Username</Label>

@@ -178,9 +178,10 @@ const PageBtn = styled.button<{ $active?: boolean }>`
   border-radius: 5px;
   border: 1px solid
     ${(p) => (p.$active ? "var(--alma-black)" : "var(--alma-border)")};
-  background: ${(p) => (p.$active ? "var(--alma-black)" : "var(--alma-white)")};
-  color: ${(p) => (p.$active ? "var(--alma-white)" : "var(--alma-text-muted)")};
+  background: var(--alma-white);
+  color: var(--alma-black);
   font-size: 13px;
+  font-weight: ${(p) => (p.$active ? "600" : "400")};
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -331,7 +332,7 @@ export default function LeadsTable() {
           </tbody>
         </Table>
 
-        {totalPages > 1 && (
+        {filtered.length > 0 && (
           <PaginationRow>
             <PageBtn
               onClick={() => setPage((p) => p - 1)}
